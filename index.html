@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="NEXO NOTÍCIAS — Tudo acontece. O Nexo informa. Jornalismo independente, informação clara e notícias do Brasil e do mundo.">
+  <meta name="robots" content="index,follow">
+  <title>NEXO NOTÍCIAS | Tudo acontece. O Nexo informa.</title>
+  <style>
+    :root{--bg:#101010;--panel:#191919;--panel2:#202020;--orange:#ff791b;--white:#f7f7f7;--muted:#aaa;--line:#303030}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.55 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    .top{border-bottom:1px solid var(--line);color:#bbb;font-size:12px;padding:9px 0}
+    .top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{background:#111;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+    .brandrow{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;background:var(--orange);color:#111;font-weight:900;font-size:31px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);font-style:italic}
+    .brandname{font-size:27px;font-weight:900;letter-spacing:-1px}.brandname span{color:var(--orange)}.tagline{font-size:12px;color:#bbb;margin-top:1px}
+    .edition{font-size:12px;color:var(--muted);text-align:right}
+    nav{border-top:1px solid var(--line);overflow:auto}nav .wrap{display:flex;gap:25px;white-space:nowrap}nav a{padding:13px 0;font-size:13px;font-weight:bold;color:#ddd}nav a:hover,nav a.active{color:var(--orange)}
+    .breaking{background:var(--orange);color:#111;font-size:12px;font-weight:900;padding:9px 0}.breaking .wrap{display:flex;gap:12px;align-items:center}.breaking b{background:#111;color:white;padding:3px 7px;border-radius:2px}
+    main{padding:28px 0 55px}.sectionhead{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--orange);padding-bottom:9px;margin:30px 0 17px}.sectionhead h2{font-size:19px;margin:0;text-transform:uppercase;letter-spacing:.4px}.sectionhead small{color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.lead,.sidecard,.card,.about{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+    .leadvisual{min-height:260px;background:linear-gradient(135deg,#343434,#151515 60%,#502608);display:flex;align-items:end;padding:22px;position:relative}
+    .leadvisual:before{content:"N";position:absolute;right:25px;top:-42px;font-size:260px;font-weight:900;color:#ffffff0b;font-style:italic}
+    .label{display:inline-block;background:var(--orange);color:#111;font-size:10px;font-weight:900;padding:5px 8px;border-radius:2px;text-transform:uppercase}
+    .leadbody{padding:20px}.lead h1{font-size:30px;line-height:1.12;margin:10px 0}.lead p,.card p,.sidecard p{color:#bbb;margin:0 0 12px}.meta{color:#888;font-size:11px}
+    .sidecol{display:grid;gap:18px}.sidecard{padding:18px}.sidecard h3{font-size:18px;line-height:1.25;margin:10px 0}.sidecard .stripe{height:5px;width:42px;background:var(--orange)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:0}.thumb{height:125px;background:linear-gradient(135deg,#2b2b2b,#171717);display:grid;place-items:center;color:var(--orange);font-weight:900;font-size:38px;font-style:italic}.cardbody{padding:16px}.card h3{font-size:17px;line-height:1.25;margin:8px 0}.card p{font-size:13px}
+    .notice{background:#241b14;border:1px solid #70401e;color:#f3c6a5;padding:14px 16px;border-radius:6px;font-size:13px;margin:22px 0}
+    .about{padding:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}.about h2{margin:0 0 8px}.about p{color:#bbb;margin:0}.about strong{color:white}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#999;font-size:12px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.orange{color:var(--orange)}
+    .search{display:flex;gap:8px}.search input{background:#222;border:1px solid #444;color:white;padding:10px;border-radius:4px;min-width:0;width:190px}.search button{background:var(--orange);border:0;padding:0 13px;font-weight:bold;border-radius:4px;cursor:pointer}
+    .empty{display:none;color:#aaa;padding:15px 0}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.lead h1{font-size:25px}.edition{display:none}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.brandname{font-size:23px}.search input{width:130px}.leadvisual{min-height:210px}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><span>PORTAL DE NOTÍCIAS • JORNALISMO E INFORMAÇÃO</span><span id="today"></span></div></div>
+  <header>
+    <div class="wrap brandrow">
+      <a class="brand" href="#" aria-label="Nexo Notícias - página inicial">
+        <div class="mark">N</div><div><div class="brandname">NEXO <span>NOTÍCIAS</span></div><div class="tagline">Tudo acontece. O Nexo informa.</div></div>
+      </a>
+      <div class="edition">INFORMAÇÃO COM CONTEXTO<br><span class="orange">BRASIL • MUNDO • REGIÃO</span></div>
+    </div>
+    <nav><div class="wrap">
+      <a class="active" href="#inicio">Início</a><a href="#brasil">Brasil e Mundo</a><a href="#politica">Política</a><a href="#esportes">Esportes</a><a href="#tecnologia">Tecnologia</a><a href="#entretenimento">Entretenimento</a><a href="#sobre">Sobre o Nexo</a>
+    </div></nav>
+  </header>
+  <div class="breaking"><div class="wrap"><b>NEXO</b><span>Informação clara. Contexto para entender o que acontece.</span></div></div>
+  <main class="wrap" id="inicio">
+    <div class="sectionhead"><h2>Em destaque</h2><div class="search"><input id="q" type="search" placeholder="Buscar no Nexo..." aria-label="Buscar notícias"><button id="searchBtn">Buscar</button></div></div>
+    <section class="hero" aria-label="Destaques">
+      <article class="lead searchable">
+        <div class="leadvisual"><span class="label">Espaço de reportagem</span></div>
+        <div class="leadbody"><span class="label">Destaque</span><h1>As notícias que importam começam com uma boa apuração.</h1><p>Este espaço será preenchido com reportagens originais produzidas pela equipe do NEXO NOTÍCIAS.</p><div class="meta">REDAÇÃO NEXO • CONTEÚDO EDITORIAL</div></div>
+      </article>
+      <div class="sidecol">
+        <article class="sidecard searchable"><div class="stripe"></div><span class="label">Brasil e Mundo</span><h3>Fatos, contexto e diferentes pontos de vista.</h3><p>Área reservada para notícias verificadas, com fontes identificadas.</p><div class="meta">AGUARDE AS PRIMEIRAS PUBLICAÇÕES</div></article>
+        <article class="sidecard searchable"><div class="stripe"></div><span class="label">Esportes</span><h3>O esporte dentro e fora de campo.</h3><p>Reportagens, entrevistas e cobertura esportiva do Nexo.</p><div class="meta">AGUARDE AS PRIMEIRAS PUBLICAÇÕES</div></article>
+      </div>
+    </section>
+
+    <div class="notice"><strong>Pré-lançamento:</strong> este é o modelo inicial do portal. Os blocos acima são espaços editoriais, não notícias publicadas. Antes de divulgar o site, substitua-os por matérias apuradas, com data, autoria e fontes verificáveis.</div>
+
+    <section id="brasil"><div class="sectionhead"><h2>Brasil e Mundo</h2><small>Informação além das manchetes</small></div><div class="grid">
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Brasil e Mundo</span><h3>Reportagens e atualizações</h3><p>Espaço para conteúdo original da redação, com contexto e fontes.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Brasil e Mundo</span><h3>O que acontece pelo mundo</h3><p>Publicações com informações checadas e atribuição das fontes.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Brasil e Mundo</span><h3>Entenda os principais assuntos</h3><p>Análises explicativas separadas de notícias e opiniões.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+    </div></section>
+    <section id="politica"><div class="sectionhead"><h2>Política</h2><small>Decisões públicas e cidadania</small></div><div class="grid">
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Política</span><h3>Política explicada sem complicação</h3><p>Espaço para cobertura responsável de decisões e políticas públicas.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+    </div></section>
+    <section id="esportes"><div class="sectionhead"><h2>Esportes</h2><small>Paixão, competição e informação</small></div><div class="grid">
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Esportes</span><h3>Do futebol aos grandes eventos</h3><p>Resultados, entrevistas e reportagens com dados confirmados.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+    </div></section>
+    <section id="tecnologia"><div class="sectionhead"><h2>Tecnologia</h2><small>Inovação e vida digital</small></div><div class="grid">
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Tecnologia</span><h3>O mundo digital em movimento</h3><p>Novidades e explicações sobre tecnologia, ciência e internet.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+    </div></section>
+    <section id="entretenimento"><div class="sectionhead"><h2>Entretenimento</h2><small>Cultura e diversão</small></div><div class="grid">
+      <article class="card searchable"><div class="thumb">N+</div><div class="cardbody"><span class="label">Entretenimento</span><h3>Cultura, cinema, música e tendências</h3><p>Conteúdo cultural com informação e respeito aos criadores.</p><div class="meta">ESPAÇO EDITORIAL</div></div></article>
+    </div></section>
+
+    <section id="sobre"><div class="sectionhead"><h2>Sobre o Nexo</h2><small>Nossa identidade</small></div>
+      <div class="about"><div><h2>NEXO <span class="orange">NOTÍCIAS</span></h2><p><strong>Tudo acontece. O Nexo informa.</strong><br>O NEXO NOTÍCIAS nasce com a proposta de produzir jornalismo próprio, claro e responsável. Nosso compromisso é apurar antes de publicar, identificar fontes, corrigir erros com transparência e separar notícia, análise e opinião.</p></div><div><p><strong>Expediente</strong><br>Fundador e editor-chefe: Vinicius Ramos<br><br><strong>Contato editorial</strong><br>Adicionar um e-mail profissional antes do lançamento público.</p></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> NEXO NOTÍCIAS. Todos os direitos reservados.</span><span>Jornalismo responsável • <span class="orange">Tudo acontece. O Nexo informa.</span></span></div></footer>
+  <script>
+    const now = new Date();
+    document.getElementById('today').textContent = now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    document.getElementById('year').textContent = now.getFullYear();
+    function search(){
+      const term=document.getElementById('q').value.trim().toLocaleLowerCase('pt-BR');
+      let shown=0;
+      document.querySelectorAll('.searchable').forEach(el=>{
+        const match=!term || el.innerText.toLocaleLowerCase('pt-BR').includes(term);
+        el.style.display=match?'':'none'; if(match)shown++;
+      });
+      let msg=document.getElementById('empty');
+      if(!msg){msg=document.createElement('p');msg.id='empty';msg.className='empty';document.querySelector('main').prepend(msg);}
+      msg.style.display=term && !shown?'block':'none';msg.textContent='Nenhum conteúdo encontrado para essa busca.';
+    }
+    document.getElementById('searchBtn').addEventListener('click',search);
+    document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+  </script>
+</body>
+</html>
